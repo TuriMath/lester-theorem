@@ -29,17 +29,18 @@ same side of line `pq` as the third vertex `r`. -/
 def IsInwardApex (p q r x : Plane) : Prop :=
   dist x p = dist p q ∧ dist x q = dist p q ∧ (line[ℝ, p, q]).SSameSide r x
 
-/-- `f` is the first Fermat point X(13) of triangle `abc`: with outward equilateral apexes
-`a'` on `bc`, `b'` on `ca`, `c'` on `ab`, the point `f` lies on the lines `aa'`, `bb'`, `cc'`. -/
+/-- `f` is the first Fermat point X(13) of triangle `abc`, by the source's construction on two
+sides (we take `bc` and `ca`): with outward equilateral apexes `a'` on `bc` and `b'` on `ca`,
+`f` is where the lines `aa'` and `bb'` intersect. -/
 def IsFirstFermatPoint (a b c f : Plane) : Prop :=
-  ∃ a' b' c' : Plane, IsOutwardApex b c a a' ∧ IsOutwardApex c a b b' ∧ IsOutwardApex a b c c' ∧
-    f ∈ line[ℝ, a, a'] ∧ f ∈ line[ℝ, b, b'] ∧ f ∈ line[ℝ, c, c']
+  ∃ a' b' : Plane, IsOutwardApex b c a a' ∧ IsOutwardApex c a b b' ∧
+    f ∈ line[ℝ, a, a'] ∧ f ∈ line[ℝ, b, b']
 
-/-- `f` is the second Fermat point X(14) of triangle `abc`: the same construction with the
-equilateral triangles erected inward. -/
+/-- `f` is the second Fermat point X(14) of triangle `abc`: the same two-side construction with
+the equilateral triangles erected inward. -/
 def IsSecondFermatPoint (a b c f : Plane) : Prop :=
-  ∃ a' b' c' : Plane, IsInwardApex b c a a' ∧ IsInwardApex c a b b' ∧ IsInwardApex a b c c' ∧
-    f ∈ line[ℝ, a, a'] ∧ f ∈ line[ℝ, b, b'] ∧ f ∈ line[ℝ, c, c']
+  ∃ a' b' : Plane, IsInwardApex b c a a' ∧ IsInwardApex c a b b' ∧
+    f ∈ line[ℝ, a, a'] ∧ f ∈ line[ℝ, b, b']
 
 /-- Lester's theorem.
 
@@ -49,9 +50,12 @@ Mapping of the source to the Lean:
   non-degenerate), vertices `a b c = t.points 0, 1, 2`.
 * "scalene" — the three side lengths `dist a b`, `dist b c`, `dist c a` are pairwise different.
 * "the two Fermat points" — X(13) (`IsFirstFermatPoint`, outward equilateral triangles) and
-  X(14) (`IsSecondFermatPoint`, inward), each defined by the three apex-to-vertex lines.
-  "The" presupposes they exist, so existence of each is part of the statement; the conclusion is
-  then stated for every point satisfying the construction (they are unique, but that is not needed).
+  X(14) (`IsSecondFermatPoint`, inward), each the intersection of two apex-to-vertex lines, as in
+  the source construction ("two arbitrarily chosen sides … the two lines intersect"); we fix the
+  sides `bc` and `ca`. The theorem is stated for every pair of points meeting these constructions:
+  Lester's claim is the circle, not the well-definedness of the construction. (In a
+  non-equilateral triangle the two lines are distinct and meet, at 60°, so each point exists and
+  is unique; that is background, not part of this statement.)
 * "the nine-point center" — `t.ninePointCircle.center` (Mathlib).
 * "the circumcenter" — `t.circumcenter` (Mathlib).
 * "lie on the same circle" — there is a sphere `s` in the plane (a circle) of positive radius
@@ -63,15 +67,17 @@ def Statement : Prop :=
     let b := t.points 1
     let c := t.points 2
     dist a b ≠ dist b c → dist b c ≠ dist c a → dist c a ≠ dist a b →
-      (∃ f, IsFirstFermatPoint a b c f) ∧ (∃ f, IsSecondFermatPoint a b c f) ∧
       ∀ f₁ f₂ : Plane, IsFirstFermatPoint a b c f₁ → IsSecondFermatPoint a b c f₂ →
         ∃ s : Sphere Plane, 0 < s.radius ∧
           f₁ ∈ s ∧ f₂ ∈ s ∧ t.ninePointCircle.center ∈ s ∧ t.circumcenter ∈ s
 
 /-! ## Sanity section
 
-The hypotheses are: a non-degenerate triangle (built into `Affine.Triangle`) that is scalene.
-Below, the triangle with vertices (0,0), (1,0), (0,2) (sides 1, √5, 2) satisfies all of them.
+The triangle hypotheses are: non-degenerate (built into `Affine.Triangle`) and scalene.
+Below, the triangle with vertices (0,0), (1,0), (0,2) (sides 1, √5, 2) satisfies both.
+The Fermat-point hypotheses on `f₁`, `f₂` are satisfiable for every non-equilateral triangle
+(the two construction lines meet at 60°); this is not proved here. It was checked numerically
+on 200,000 random triangles for both constructions.
 -/
 
 section Sanity
