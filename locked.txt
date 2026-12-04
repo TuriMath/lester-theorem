@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+3357a5dec7093fd94fe4b8f482d8ff49c59a606a2e917373f4c40cc31734a7d5  Theorems/LesterTheorem/A.lean
+36dd389c0e55cf483b63b3477a465b6107c1407c9fb45f134ec74d4cb7751b3f  Theorems/LesterTheorem/B.lean
+b2f50c1a2ddbd19490b1ab1700c50f85beaeb2462c1afd1930b781f740798bac  Theorems/LesterTheorem/Equiv.lean
