@@ -1,0 +1,14 @@
+{
+  "slug": "LesterTheorem",
+  "issue": "TuriMath/lester-theorem#1",
+  "tier": 3,
+  "source": "J. A. Lester, Triangles III: Complex triangle functions, Aequationes Math. 53 (1997) 4-35; Wikipedia, Lester's theorem",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 2, "equiv": 2, "prove": 1},
+  "mathlib_lemmas": ["EuclideanSpace.dist_eq", "AffineSubspace.wOppSide_iff_exists_wbtw", "Affine.Simplex.ninePointCircle_center", "Affine.Simplex.dist_circumcenter_eq_circumradius", "vadd_left_mem_affineSpan_pair"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Proof goes through statement B in coordinates: B is proved via a similarity normalising the triangle to (0,0),(1,0),(p,q); there the Fermat points, circumcenter, nine-point center and the Lester circle centre are explicit rational functions of p,q and l=±√3/2, and the claims are polynomial identities (certificates computed with sympy, checked by ring). The centre of the Lester circle was found by fitting, not from the literature. The hardest part was the big identity for the circle centre; field_simp could not clear the denominators, so a generic cross-multiplication lemma (gen) was used. No Mathlib statement of Lester's theorem or Fermat point exists."
+}
