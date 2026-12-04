@@ -2,3 +2,4 @@
 import Theorems.LesterTheorem.A
 import Theorems.LesterTheorem.B
 import Theorems.LesterTheorem.Equiv
+import Theorems.LesterTheorem.Proof
