@@ -32,21 +32,24 @@ the `dist` of `ℝ × ℝ` (that is the sup metric); `sqDist` below is the Eucli
 * "two arbitrarily chosen sides"   → sides `BC` and `CA` (the vertices are universally quantified,
                                      so this is no loss of generality).
 * "line from each new vertex to the opposite vertex; the two lines intersect at the Fermat
-  point"                           → `F₁` lies on line `A A₁` and on line `B B₁` (first Fermat point
-                                     X(13)); `F₂` lies on line `A A₂` and on line `B B₂` (second
-                                     Fermat point X(14)).  "X on line PQ" is `cross P Q X = 0`;
-                                     here `P ≠ Q` always holds (apex `A₁`/`A₂` ≠ `A`, for `A₂` by
-                                     scalenity), and the two lines are not the same line, so this
-                                     pins down `F₁`, `F₂` uniquely.
+  point"                           → the conclusion asserts there is `F₁` on line `A A₁` and on
+                                     line `B B₁` (first Fermat point X(13)) and `F₂` on line
+                                     `A A₂` and on line `B B₂` (second Fermat point X(14)).
+                                     "X on line PQ" is `cross P Q X = 0`; here `P ≠ Q` always
+                                     holds (apex `A₁`/`A₂` ≠ `A`, for `A₂` by scalenity), and the
+                                     two lines are distinct, so such `F₁`, `F₂` are unique: "the"
+                                     Fermat points.  Existence is part of the claim ("the two
+                                     lines intersect"), not an assumption.  Only two of the three
+                                     lines are used, as in the source construction.
 * "circumcenter"                   → `O` with `|OA|² = |OB|² = |OC|²`.
 * "nine-point center"              → `N`, the centre of the nine-point circle, i.e. the point
                                      equidistant from the three side midpoints.
-* "lie on the same circle"         → there are a centre `P` and a squared radius `ρ > 0` with
-                                     `|PF₁|² = |PF₂|² = |PO|² = |PN|² = ρ`.
+* "lie on the same circle"         → (for those `F₁`, `F₂`) there are a centre `P` and a squared
+                                     radius `ρ > 0` with `|PF₁|² = |PF₂|² = |PO|² = |PN|² = ρ`.
 
-Remark on vacuity: for every non-degenerate triangle the two lines in each construction do meet
+Remark: for every non-degenerate triangle the two lines in each construction do meet
 (numerically checked on thousands of random triangles; X(13), X(14) are always finite), so the
-hypotheses on `F₁`, `F₂` are satisfiable; the sanity section exhibits one full instance.
+existence part of the conclusion is true; the sanity section exhibits one full instance.
 -/
 
 namespace TuriMath.LesterTheorem.B
@@ -65,7 +68,7 @@ noncomputable def midpt (P Q : ℝ × ℝ) : ℝ × ℝ := ((P.1 + Q.1) / 2, (P.
 /-- **Lester's theorem.** In a scalene triangle `ABC`, the first and second Fermat points
 `F₁ = X(13)`, `F₂ = X(14)`, the circumcenter `O` and the nine-point center `N` lie on one circle. -/
 def Statement : Prop :=
-  ∀ A B C A₁ B₁ A₂ B₂ F₁ F₂ O N : ℝ × ℝ,
+  ∀ A B C A₁ B₁ A₂ B₂ O N : ℝ × ℝ,
     -- non-degenerate triangle
     cross A B C ≠ 0 →
     -- scalene
@@ -76,17 +79,19 @@ def Statement : Prop :=
     -- inward equilateral triangles on BC (apex A₂) and on CA (apex B₂)
     sqDist A₂ B = sqDist B C → sqDist A₂ C = sqDist B C → 0 < cross B C A₂ * cross B C A →
     sqDist B₂ C = sqDist C A → sqDist B₂ A = sqDist C A → 0 < cross C A B₂ * cross C A B →
-    -- first Fermat point X(13): on lines A A₁ and B B₁
-    cross A A₁ F₁ = 0 → cross B B₁ F₁ = 0 →
-    -- second Fermat point X(14): on lines A A₂ and B B₂
-    cross A A₂ F₂ = 0 → cross B B₂ F₂ = 0 →
     -- circumcenter
     sqDist O A = sqDist O B → sqDist O B = sqDist O C →
     -- nine-point center: centre of the circle through the side midpoints
     sqDist N (midpt B C) = sqDist N (midpt C A) → sqDist N (midpt C A) = sqDist N (midpt A B) →
-    -- conclusion: one circle of positive radius through F₁, F₂, O, N
-    ∃ P : ℝ × ℝ, ∃ ρ : ℝ, 0 < ρ ∧
-      sqDist P F₁ = ρ ∧ sqDist P F₂ = ρ ∧ sqDist P O = ρ ∧ sqDist P N = ρ
+    -- the two Fermat points exist (the two construction lines meet) ...
+    ∃ F₁ F₂ : ℝ × ℝ,
+      -- first Fermat point X(13): on lines A A₁ and B B₁
+      cross A A₁ F₁ = 0 ∧ cross B B₁ F₁ = 0 ∧
+      -- second Fermat point X(14): on lines A A₂ and B B₂
+      cross A A₂ F₂ = 0 ∧ cross B B₂ F₂ = 0 ∧
+      -- ... and F₁, F₂, O, N lie on one circle of positive radius
+      ∃ P : ℝ × ℝ, ∃ ρ : ℝ, 0 < ρ ∧
+        sqDist P F₁ = ρ ∧ sqDist P F₂ = ρ ∧ sqDist P O = ρ ∧ sqDist P N = ρ
 
 /-! ## Sanity section
 
@@ -116,8 +121,9 @@ example : sqDist (3/2, 1) (midpt (4, 0) (1, 3)) = 5/4 ∧ sqDist (3/2, 1) (midpt
     sqDist (3/2, 1) (midpt (0, 0) (4, 0)) = 5/4 := by
   norm_num [sqDist, midpt]
 
-/-- All hypotheses of `Statement` hold at once (for the triangle above), and so does the
-conclusion: the statement is neither vacuous nor false on this instance. -/
+/-- All hypotheses of `Statement` hold at once (for the triangle above), and the conclusion holds
+with witnesses `F₁`, `F₂` (the two Fermat points), centre `(7/4, 5/2)` and `ρ = 37/16`; so the
+statement is neither vacuous nor false on this instance. -/
 example :
     let s := Real.sqrt 3
     let A : ℝ × ℝ := (0, 0); let B : ℝ × ℝ := (4, 0); let C : ℝ × ℝ := (1, 3)
